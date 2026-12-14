@@ -1,34 +1,34 @@
+# Aero-Shield AI: Seismic Signal-Processing Prototype
 
-# 🌍 Aero-Shield AI: Seismic & Landslide Forecasting
-### Ultra-Low-Cost Subterranean Landslide Early-Warning Matrix (< ₹10,000 BOM)
+A low-cost engineering and environmental-technology prototype exploring whether low-frequency vibration features could be used in a future landslide-monitoring pipeline.
 
-[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Edge AI](https://img.shields.io/badge/Edge_AI-Signal_Processing-success?style=for-the-badge)]()
+> **Safety and status:** This is not a validated seismic early-warning system. The current script generates a simulated 3.5 Hz signal and applies a simple FFT peak/amplitude heuristic; it does not read from or validate a MEMS sensor array, forecast a landslide, or establish a real-world warning threshold. Do not use it for evacuation or public-safety decisions.
 
-**Aero-Shield AI** is a distributed subterranean acoustic and seismic early-warning system engineered to detect pre-failure micro-tremors and soil instability in landslide-prone regions—built entirely under a strict **₹10,000 (~$120 USD) hardware budget**.
+## Current implementation
 
----
+- Python with NumPy and SciPy's FFT routines
+- A 100 Hz sample-rate assumption and two-second signal window
+- Peak-frequency inspection, including an illustrative 1–5 Hz band
+- Simulated signal generation for demonstrating the analysis path
 
-### 🚀 Key Engineering Highlights
-* **Sub-₹10,000 Distributed Sensor Array:** Replaces prohibitively expensive geotechnical stations with localized, low-cost MEMS accelerometer/geophone nodes.
-* **FFT Spectral Anomaly Detection:** Applies Fast Fourier Transform (FFT) signal processing to isolate low-frequency subterranean shear precursors from surface environmental noise (rain, traffic, wind).
-* **Real-Time Edge Inference:** Processes localized telemetry streams at the edge to trigger multi-tier early warnings before catastrophic slope failure.
+The ₹10,000 budget is a design constraint from the project concept, not a verified bill of materials for a tested distributed system. The bound UDP socket in the current script is not a validated sensor-ingestion pipeline.
 
----
+## Run the simulation
 
-### 🏗️ Signal Processing & Warning Pipeline
+Install dependencies:
 
-```mermaid
-graph LR
-    A[Subterranean Sensor Nodes] --> B[Noise Filtering & Windowing]
-    B --> C[FFT Frequency Spectrum Analysis]
-    C --> D[AI Precursor Risk Classifier]
-    D --> E[Multi-Tier Early Warning Alert]
+```bash
+python -m pip install numpy scipy
+```
 
-git clone [https://github.com/sangameshsk3712/Aero-Shield-AI-Seismic-Forecasting.git](https://github.com/sangameshsk3712/Aero-Shield-AI-Seismic-Forecasting.git)
-cd Aero-Shield-AI-Seismic-Forecasting
+Review the network bind address near the top of `aero_shield_server.py` before running; it currently uses a fixed private-network address.
 
-pip install -r requirements.txt
+```bash
+python aero_shield_server.py
+```
 
-python main.py
+Stop with `Ctrl+C`.
 
+## Next validation steps
+
+A credible field system would require calibrated sensor hardware, documented sampling and filtering, representative labeled field data, false-alarm and missed-event analysis, independent geotechnical review, and a fail-safe warning design. None of those validations are provided by this prototype.
